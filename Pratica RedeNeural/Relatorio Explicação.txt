@@ -1,0 +1,54 @@
+a) Como a Rede Neural seleciona 'a cor mais fácil de ler'?
+A rede neural não escolhe a cor baseada em regras fixas, mas sim em um padrão matemático aprendido. O processo funciona assim:
+
+Entrada: A cor de fundo (RGB) é convertida em um vetor de 3 números decimais (ex: [0.2, 0.8, 0.5]), onde cada valor vai de 0.0 a 1.0.
+
+Processamento: Esse vetor entra na rede (3 neurônios de entrada). Ele passa por uma camada oculta de 4 neurônios (onde ocorre a transformação matemática via função Sigmoid) e chega ao neurônio de saída (1 único neurônio).
+
+Saída: O neurônio de saída retorna um número entre 0 e 1.
+
+Se o resultado for > 0.5, a rede "decide" que o texto Branco é a melhor escolha (o pointer2 é ativado).
+
+Se for ≤ 0.5, a rede "decide" que o texto Preto é a melhor escolha (o pointer1 é ativado).
+
+Essa decisão é baseada nos pesos das conexões (sinapses) e nos vieses (bias) que foram ajustados durante o treinamento. A rede aprendeu, por exemplo, que fundos escuros (valores RGB baixos) geralmente precisam de texto branco, e vice-versa.
+
+b) Como funciona o passo prévio de treinamento e o passo posterior de uso do modelo treinado?
+O código divide claramente o ciclo de vida da rede em duas fases:
+
+
+
+1. Fase de Treinamento (Aprendizado Supervisionado):
+
+Coleta de Dados: O jogador clica na cor que acha mais legível (os botões chamam o método Train(float val)). O código guarda a cor de fundo (entrada C) e a escolha do jogador (alvo v, sendo 0 para preto e 1 para branco) em uma lista chamada dataSets.
+
+Gatilho: A cada 10 cliques (i % 10 == 9), o código chama a função Train().
+
+Retropropagação (Backpropagation): O método net.Train(dataSets, MinimumError) roda várias épocas (iterações) ajustando os pesos (UpdateWeights) e vieses de todos os neurônios para reduzir o erro entre a previsão da rede e a escolha do jogador. Isso continua até o erro ficar menor que MinimumError (0.01).
+
+Conclusão: A variável trained se torna true, indicando que a rede está pronta.
+
+
+
+2. Fase de Uso (Inferência/Predição):
+
+Após o treinamento, toda vez que uma nova cor aleatória é gerada (método Next()), a variável trained é verificada.
+
+Se for true, a rede executa apenas o Forward Pass (sem ajustar pesos) através do método net.Compute(vals).
+
+O resultado é comparado com o limiar de 0.5 e o ponteiro (preto ou branco) é exibido automaticamente, mostrando a "opinião" da rede para aquela cor sem precisar da intervenção do usuário.
+
+
+
+
+
+
+c) 
+
+Para a variação, adaptei o projeto original de escolha de cores para um Sistema de Previsão de Aprovação de Alunos.
+
+Entradas: Em vez de RGB, o sistema gera duas notas aleatórias (Nota 1 e Nota 2) de 0 a 10 (normalizadas para 0 a 1).
+
+Saída: 1 neurônio (0 para Reprovado, 1 para Aprovado).
+
+Lógica: O usuário clica nos botões "Aprovado" ou "Reprovado" ensinando a rede. Após 10 exemplos, a rede aprende o padrão das notas (ex: notas altas = aprovado) e passa a acender o ícone de Aprovado ou Reprovado sozinha ao receber as notas de uma nova rodada.
