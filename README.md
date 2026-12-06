@@ -19,4 +19,9 @@ c) Code Variation: A possible variation would be to use the Neural Network to pr
 
 Result: The network was able to learn and predict the highest contrast color after just a few iterations.
 
+<img width="830" height="516" alt="Captura de tela 2026-12-06 122400" src="https://github.com/user-attachments/assets/842298c4-ec79-4047-8f1b-e4f373a529f6" />
+
+
+<img width="835" height="510" alt="Captura de tela 2026-12-06 122405" src="https://github.com/user-attachments/assets/92dc57a6-a5d9-4f40-8d3a-90264838ccff" />
+
   
